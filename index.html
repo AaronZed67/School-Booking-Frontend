@@ -252,14 +252,14 @@
             methods: {
 
                 async fetchData() {
-                    const url = "http://localhost:3000/lessons";
+                    const url = "https://m01001031-school-booking.onrender.com/lessons";
                     let response = await fetch(url);
                     this.lessons = await response.json();
                 },
 
                 async updateLesson(lesson) {
 
-                    const url = "http://localhost:3000/lessons/" + lesson._id;
+                    const url = "https://m01001031-school-booking.onrender.com/lessons/" + lesson._id;
 
                     const options = {
                         method: "PUT",
@@ -336,7 +336,7 @@
                             numberOfSpaces: this.cart.length
                         };
 
-                        const url = "http://localhost:3000/orders";
+                        const url = "https://m01001031-school-booking.onrender.com/orders";
 
                         const options = {
                             method: "POST",
