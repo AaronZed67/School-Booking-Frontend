@@ -28,6 +28,7 @@
             <p>
                 <label for="sortBy">Sort by:</label>
 
+                <!-- sorting options -->
                 <select id="sortBy" v-model="sortBy">
                     <option value="subject">Subject</option>
                     <option value="location">Location</option>
@@ -36,6 +37,7 @@
                 </select>
             </p>
 
+            <!--dropdown controls sorting direction -->
             <p>
                 <label for="sortOrder">Order:</label>
 
@@ -156,10 +158,13 @@
     </div>
 
     <script>
+
+        //creates vue application
         const { createApp } = Vue;
 
         const app = createApp({
 
+            // stores lessons, cart items, customer details and sorting options
             data() {
                 return {
                     lessons: [],
@@ -175,18 +180,22 @@
 
                     confirmationMessage: "",
 
+                    //sort order ascending alphabetical
                     sortBy: "subject",
                     sortOrder: "ascending"
 
                 };
             },
 
+            //gets lessons when the vue application is created
             created() {
                 this.fetchData();
             },
 
+            //sort logic
             computed: {
 
+                //makes a copy of lesson array
                 sortedLessons() {
 
                     let sorted = this.lessons.slice();
@@ -195,6 +204,7 @@
 
                         let result = 0;
 
+                        //sorts lesson and location alphabetically
                         if (this.sortBy === "subject" ||
                             this.sortBy === "location") {
 
@@ -204,10 +214,12 @@
 
                         } else {
 
+                            //sorts price and availability
                             result = a[this.sortBy] - b[this.sortBy];
 
                         }
 
+                        //reverses everything for descending
                         if (this.sortOrder === "descending") {
                             result = result * -1;
                         }
@@ -219,10 +231,13 @@
                     return sorted;
                 },
 
+
+                //adds up total number of items in cart
                 numberOfItems() {
                     return this.cart.length;
                 },
 
+                //calculates the total price
                 cartTotal() {
 
                     let total = 0;
@@ -234,6 +249,8 @@
                     return total;
                 },
 
+
+                //checks if customer details are valid
                 validOrder() {
 
                     const namePattern = /^[A-Za-z ]+$/;
@@ -251,12 +268,14 @@
 
             methods: {
 
+                //GET request to get lesson data from backend
                 async fetchData() {
                     const url = "https://m01001031-school-booking.onrender.com/lessons";
                     let response = await fetch(url);
                     this.lessons = await response.json();
                 },
 
+                //PUT request for updating lesson avilability
                 async updateLesson(lesson) {
 
                     const url = "https://m01001031-school-booking.onrender.com/lessons/" + lesson._id;
@@ -278,6 +297,7 @@
                     }
                 },
 
+                //adds a lesson to the cart and takes away one availbilty displayed
                 addToCart(lesson) {
 
                     if (this.canAddToCart(lesson)) {
@@ -290,14 +310,17 @@
                     }
                 },
 
+                //check if there are spaces for a lesson
                 canAddToCart(lesson) {
                     return lesson.availability > 0;
                 },
 
+                //controls switiching from the lesson page and the shopping cart page
                 showCart() {
                     this.displayCart = !this.displayCart;
                 },
 
+                //counts how many times a lesson appears in cart
                 cartCount(lessonId) {
 
                     let count = 0;
@@ -313,6 +336,7 @@
                     return count;
                 },
 
+                //removes lesson from cart and displays availilbilty
                 removeFromCart(lesson) {
 
                     const index = this.cart.indexOf(lesson.id);
@@ -325,6 +349,7 @@
                     }
                 },
 
+                //process customer order
                 async checkout() {
 
                     if (this.validOrder) {
@@ -338,6 +363,7 @@
 
                         const url = "https://m01001031-school-booking.onrender.com/orders";
 
+                        //POST request to save order with customer info
                         const options = {
                             method: "POST",
                             headers: {
@@ -350,6 +376,7 @@
 
                         try {
 
+                            //sends order to backend
                             const response = await fetch(url, options);
 
                             if (!response.ok) {
@@ -370,6 +397,7 @@
 
                         } catch (error) {
 
+                            //error if checkout failiure
                             if (orderSaved) {
 
                                 this.confirmationMessage =
@@ -384,6 +412,7 @@
                             }
                         }
 
+                        //clears the cart and details
                         this.cart = [];
 
                         this.order.name = "";
@@ -395,6 +424,7 @@
 
         });
 
+        //connects the vue app to the HTML
         app.mount("#app");
     </script>
 
